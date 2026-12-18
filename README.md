@@ -19,6 +19,19 @@ Download the latest version for your platform:
 
 Visit the [releases page](../../releases) to download the latest stable version.
 
+### Opening the unsigned macOS app
+
+The macOS build is unsigned and targets Apple Silicon (M1 or newer). After opening
+the DMG, drag `fm-mate.app` into Applications. If macOS says the app is damaged,
+and you trust the download, remove its quarantine flag in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/fm-mate.app"
+```
+
+Then open the app from Applications. Only do this for a build you trust: removing
+quarantine bypasses a Gatekeeper check and does not repair a damaged download.
+
 ## Features
 
 - **Download Firmwares**: Browse and download firmware versions for your FM-1 device directly within the app
@@ -116,7 +129,7 @@ FM-MATE/
 FM-MATE is built using GitHub Actions. The build workflow:
 
 - Generates Windows x64 installers (MSI and NSIS)
-- Generates macOS Apple Silicon DMG with code-signing
+- Generates a macOS Apple Silicon DMG (unsigned unless signing is configured)
 - Uploads artifacts for download
 
 ## License
