@@ -99,6 +99,7 @@ const firmwares = computed<InstalledFirmware[]>(() => {
     }
     firmware.installedVersions.push({
       version: item.version,
+      sha256: item.sha256,
       editorPath: item.editorPath,
       path: item.path,
       savesPath: item.savesPath,

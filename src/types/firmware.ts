@@ -1,5 +1,6 @@
 export interface InstalledVersion {
   version: string;
+  sha256?: string | null;
   editorPath?: string | null;
   path: string;
   savesPath: string;

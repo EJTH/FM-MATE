@@ -196,6 +196,9 @@ function editorUrl() {
               {{ version.saves.length === 1 ? "save" : "saves" }}</span
             >
           </div>
+          <p class="details-version__sha256">
+            SHA-256: <span>{{ version.sha256 || "Unavailable" }}</span>
+          </p>
           <div class="details-version__actions">
             <button
               class="details-emulator-link"
@@ -463,6 +466,17 @@ function editorUrl() {
 }
 .details-version__heading span {
   color: #72e7c3;
+}
+.details-version__sha256 {
+  margin: 8px 0 0;
+  color: #a995bf;
+  font: 11px/1.5 "Share Tech Mono", monospace;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.details-version__sha256 span {
+  color: #c4bbb1;
+  user-select: all;
 }
 .details-version ul {
   display: grid;

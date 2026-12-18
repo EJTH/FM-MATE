@@ -981,7 +981,7 @@ pub(super) fn launch_editor_in_chrome(url: String) -> bool {
     #[cfg(target_os = "macos")]
     {
         if Command::new("/usr/bin/open")
-            .args(["-a", "Google Chrome", "--args"])
+            .args(["-n", "-a", "Google Chrome", "--args"])
             .arg(format!("--app={url}"))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
