@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onActivated, ref, watch } from "vue";
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import type { InstalledSave } from "../types/saves";
+import { isVisibleSave, type InstalledSave } from "../types/saves";
 import SavesTable from "../components/SavesTable.vue";
 import Toast from "../components/Toast.vue";
 import type { MFlasherRequestPayload } from "../types/flasher";
@@ -29,7 +29,7 @@ const selectedFirmwareId = ref("");
 const selectedVersion = ref("");
 const sortedSaves = computed(() =>
   [...saves.value]
-    .filter((save) => !save.fileName.endsWith(".json"))
+    .filter((save) => isVisibleSave(save.fileName))
     .sort((a, b) => b.modifiedAt - a.modifiedAt),
 );
 const firmwareOptions = computed(() =>

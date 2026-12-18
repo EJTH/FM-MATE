@@ -25,6 +25,7 @@ import type { EmulatorSavePrompt } from "../services/emulatorSession";
 import FavoriteButton from "../components/FavoriteButton.vue";
 import { getActiveUnitFirmware } from "../services/unitFirmware";
 import type { UnitFirmware } from "../services/unitFirmware";
+import { isVisibleSave } from "../types/saves";
 
 const props = defineProps<{
   openFirmwareId?: string | null;
@@ -97,17 +98,18 @@ const firmwares = computed<InstalledFirmware[]>(() => {
     } else if (!firmware.thumbnailData && item.thumbnailData) {
       firmware.thumbnailData = item.thumbnailData;
     }
+    const saves = item.saves.filter(isVisibleSave);
     firmware.installedVersions.push({
       version: item.version,
       sha256: item.sha256,
       editorPath: item.editorPath,
       path: item.path,
       savesPath: item.savesPath,
-      savesCount: item.savesCount,
-      saves: item.saves,
+      savesCount: saves.length,
+      saves,
       downloadedAt: item.downloadedAt,
     });
-    firmware.savesCount += item.savesCount;
+    firmware.savesCount += saves.length;
   }
 
   return [...grouped.values()].map((firmware) => ({
@@ -139,13 +141,18 @@ async function loadDownloads() {
   loading.value = true;
   loadError.value = false;
   try {
-    const [firmwares, ids] = await Promise.all([
+    const [scanned, ids] = await Promise.all([
       getInstalledFirmwares(),
       getFavoriteFirmwareIds(),
     ]);
-    scannedFirmwares.value = firmwares;
+    scannedFirmwares.value = scanned;
     favoriteIds.value = ids;
     activeUnitFirmware.value = getActiveUnitFirmware();
+    if (selectedFirmware.value) {
+      const selectedId = selectedFirmware.value.id;
+      selectedFirmware.value =
+        firmwares.value.find((item) => item.id === selectedId) ?? null;
+    }
     return true;
   } catch {
     loadError.value = true;

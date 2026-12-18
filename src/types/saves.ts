@@ -7,3 +7,7 @@ export interface InstalledSave {
   modifiedAt: number;
   size: number;
 }
+
+export function isVisibleSave(fileName: string): boolean {
+  return !fileName.endsWith(".json");
+}
