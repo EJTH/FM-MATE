@@ -32,6 +32,21 @@ xattr -dr com.apple.quarantine "/Applications/fm-mate.app"
 Then open the app from Applications. Only do this for a build you trust: removing
 quarantine bypasses a Gatekeeper check and does not repair a damaged download.
 
+### Optional: run as administrator on macOS
+
+M-Flasher may request administrator authorization for device access. To try
+avoiding repeated prompts, quit FM-MATE and start it from Terminal instead:
+
+```bash
+sudo /Applications/fm-mate.app/Contents/MacOS/fm-mate
+```
+
+Authenticate when prompted and keep Terminal open while using the app. This
+elevates the entire app and its child processes, not just M-Flasher; use it only
+with software and firmware sources you trust. It may use a different app data
+folder or create files owned by root, and it has not been verified to eliminate
+every prompt. Normal Finder launches remain unelevated.
+
 ## Features
 
 - **Download Firmwares**: Browse and download firmware versions for your FM-1 device directly within the app
